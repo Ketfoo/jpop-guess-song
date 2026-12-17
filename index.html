@@ -2497,9 +2497,7 @@ function renderOptions(){
   G.options.forEach((s,i)=>{
     const b=document.createElement("button"); b.className="opt"; b.dataset.idx=i;
     const title=c.answer==="work"?s.work:s.title;
-    const sub=c.answer==="work"
-      ?(s.year+" 年主題曲")
-      :(c.difficulty==="hell"&&c.mode!=="host"?"":artistLabel(s.artist));
+    const sub=c.answer==="work"?(s.year+" 年主題曲"):""; /* 猜題中只顯示歌名，不顯示歌手 */
     b.innerHTML='<span class="key">'+(i+1)+'</span><span><span class="ot">'+esc(title)+'</span>'+
       (sub?'<div class="oa">'+esc(sub)+"</div>":"")+"</span>";
     b.onclick=()=>chooseOption(i,b);
@@ -3925,8 +3923,7 @@ function renderOnlineOptions(){
     const b=document.createElement("button"); b.className="opt"; b.dataset.idx=i;
     b.disabled=true;
     const title=NET.c.answer==="work"?s.work:s.title;
-    const sub=NET.c.answer==="work"?(s.year+" 年主題曲")
-      :(NET.c.difficulty==="hell"&&NET.mode==="online"?"":artistLabel(s.artist));
+    const sub=NET.c.answer==="work"?(s.year+" 年主題曲"):""; /* 猜題中只顯示歌名，不顯示歌手 */
     b.innerHTML='<span class="key">'+(i+1)+'</span><span><span class="ot">'+esc(title)+'</span>'+
       (sub?'<div class="oa">'+esc(sub)+"</div>":"")+"</span>";
     b.onclick=()=>onlineChoose(i);
