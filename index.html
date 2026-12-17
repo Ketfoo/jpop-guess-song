@@ -151,7 +151,7 @@ details.adv:not([open]) .adv-body{display:none}
 .seg button{border:1px solid var(--line2);background:transparent;padding:9px 15px;min-height:42px;font-size:14.5px}
 .seg button.sel{background:var(--cream);color:#241a10;border-color:var(--cream);font-weight:700}
 .seg button small{opacity:.65;font-size:12px}
-.start-row{display:flex;gap:12px;margin-top:26px}
+.start-row{position:sticky;bottom:14px;z-index:30;background:rgba(20,16,12,.88);backdrop-filter:blur(8px);padding:10px;border:1px solid var(--line);display:flex;gap:12px;margin-top:26px}
 .icon-btn{width:64px;flex:none;border:1px solid var(--line2);background:transparent;font-size:22px;min-height:64px}
 .icon-btn:hover{border-color:var(--gold)}
 .start-btn{flex:1;background:linear-gradient(180deg,var(--coral2),var(--coral));border:none;color:#2a0f06;
@@ -276,7 +276,7 @@ footer.foot button{background:none;border:none;color:var(--muted);text-decoratio
 .host-player button{border:1px solid var(--line2);background:transparent;min-width:44px;min-height:40px;padding:6px 10px}
 .room-code{font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.35em;color:var(--gold)}
 .qr-box{background:#fff;padding:10px;display:inline-block;line-height:0}
-.qr-box img,.qr-box canvas{width:132px;height:132px}
+.qr-box img,.qr-box canvas{width:216px;height:216px}
 .host-player .dot{width:10px;height:10px;border-radius:50%;background:var(--good);flex:none}
 .host-player .dot.off{background:var(--faint)}
 .host-player .tag{color:var(--gold);font-size:12px;border:1px solid var(--line2);padding:2px 8px;flex:none}
@@ -285,11 +285,11 @@ footer.foot button{background:none;border:none;color:var(--muted);text-decoratio
 .lobby{max-width:880px;margin:0 auto;padding-top:34px;text-align:center}
 .lobby .lb-mode{color:var(--gold);letter-spacing:.3em;font-size:14px;font-weight:700}
 .lobby .lb-title{font-family:var(--serif);font-size:clamp(30px,5vw,44px);font-weight:900;margin:10px 0 4px}
-.lobby .lb-code{font-family:var(--serif);font-size:clamp(52px,11vw,92px);font-weight:900;letter-spacing:.22em;
+.lobby .lb-code{font-family:var(--serif);font-size:clamp(64px,14vw,128px);font-weight:900;letter-spacing:.22em;
   color:var(--gold);line-height:1.15;text-shadow:0 12px 44px rgba(233,180,76,.22);margin:8px 0 2px}
 .lobby .lb-how{color:var(--muted);line-height:1.9;font-size:15px;max-width:620px;margin:10px auto 0}
 .lobby .lb-how b{color:var(--cream)}
-.lobby-grid{display:grid;grid-template-columns:1fr 240px;gap:34px;margin-top:32px;text-align:left;align-items:start}
+.lobby-grid{display:grid;grid-template-columns:1fr 300px;gap:34px;margin-top:32px;text-align:left;align-items:start}
 .lobby-card{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:18px}
 .lobby-card h3{margin:0 0 8px;letter-spacing:.15em;font-size:14px;color:var(--gold)}
 .lobby .lb-settings{color:var(--muted);font-size:14px;line-height:1.85;margin-top:14px}
@@ -401,7 +401,7 @@ html[data-hatch-target="tv"] .ans-card .t{font-size:16px}
 html[data-hatch-target="tv"] .ans-card .d{margin-top:2px;font-size:11px}
 html[data-hatch-target="tv"] details.adv{margin-top:10px}
 html[data-hatch-target="tv"] details.adv summary{padding:8px 2px;min-height:36px}
-html[data-hatch-target="tv"] .start-row{margin-top:12px}
+html[data-hatch-target="tv"] .start-row{position:sticky;bottom:14px;z-index:30;background:rgba(20,16,12,.88);backdrop-filter:blur(8px);padding:10px;border:1px solid var(--line);margin-top:12px}
 html[data-hatch-target="tv"] .start-btn{min-height:50px;font-size:19px}
 html[data-hatch-target="tv"] .icon-btn{min-height:50px;width:50px}
 html[data-hatch-target="tv"] .artist-scroll{max-height:120px}
@@ -440,6 +440,7 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
   .vinyl.spinning,.loading-box .spin-disc{animation-duration:9s}
   html{scroll-behavior:auto}
 }
+.result-squares{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}.result-squares i{width:18px;height:18px;border-radius:4px;display:block}.result-squares i.ok{background:var(--good)}.result-squares i.ng{background:var(--bad);opacity:.75}
 </style>
 </head>
 <body>
@@ -510,7 +511,7 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
           <div class="join-box hidden" id="joinBox">
             <div class="jb-title">朋友已經開好房間了？</div>
             <div class="field-row">
-              <input class="text-input" id="joinCode" placeholder="輸入 6 碼房號" maxlength="8" autocomplete="off" aria-label="房號" style="width:190px">
+              <input class="text-input" id="joinCode" placeholder="輸入 4 碼房號" maxlength="4" autocomplete="off" aria-label="房號" style="width:190px">
               <button class="ghost-btn" id="joinBtn" style="border-color:var(--gold);color:var(--gold);font-weight:700">加入房間 →</button>
             </div>
             <p class="scope-summary">開房的人按下方「建立房間」拿到房號；加入的人選 B1 或 B2、填暱稱、輸入房號即可，題目與規則以房主設定為準。</p>
@@ -613,7 +614,7 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
         <p><b>聽長一點</b>可以延長片段，但該題分數依序打折 ×0.6、×0.35。每局有三種道具各 1 次：✂ 刪去一半選項（打字模式改為提示字元）、⏩ 免費延長、↻ 換一首。隨機事件有 🔥 雙倍分數、⚡ 極速題（片段減半、分數 ×1.5）、🎁 寶箱題（答對送隨機道具）。</p>
         <p><b>打字模式</b>可輸入日文原文（漢字／假名）、羅馬拼音或常見中文譯名，忽略大小寫、全半形與標點，長歌名允許錯 1–2 字。</p>
         <p>鍵盤快捷鍵：<kbd>空白鍵</kbd> 播放／重播、<kbd>1</kbd>–<kbd>9</kbd> 選答案、<kbd>E</kbd> 聽長一點、<kbd>Enter</kbd> 下一首。</p>
-        <p><b>跨裝置線上對戰（B1／B2）</b>：房主選好模式與出題範圍後按「建立房間」，會拿到一組 6 碼房號；朋友在自己的手機或電腦打開這個網站，選 B 面任一線上模式、填暱稱、輸入房號加入。B2 線上對戰所有人同時聽同一段搶答；B1 主持模式由大螢幕放歌，朋友手機無聲作答。計分：答對 500–1000 分（越快越高），連對第 2 首起 +100（最高 +300），每題最快答對 +200 搶答獎，最後一首分數加倍，地獄難度答錯倒扣 200。線上模式不使用道具與「聽長一點」，確保公平同步。</p>
+        <p><b>跨裝置線上對戰（B1／B2）</b>：房主選好模式與出題範圍後按「建立房間」，會拿到一組 4 碼房號；朋友在自己的手機或電腦打開這個網站，選 B 面任一線上模式、填暱稱、輸入房號加入。B2 線上對戰所有人同時聽同一段搶答；B1 主持模式由大螢幕放歌，朋友手機無聲作答。計分：答對 500–1000 分（越快越高），連對第 2 首起 +100（最高 +300），每題最快答對 +200 搶答獎，最後一首分數加倍，地獄難度答錯倒扣 200。線上模式不使用道具與「聽長一點」，確保公平同步。</p>
         <p>朋友傳來「挑戰碼」？貼在下面就能挑戰同一組設定與題目：</p>
         <div class="import-row">
           <input class="text-input" id="importCode" placeholder="貼上挑戰碼…" aria-label="挑戰碼">
@@ -638,7 +639,7 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
     <div class="lobby">
       <div class="lb-mode" id="lobbyMode">線上對戰 ・ 房間</div>
       <div class="lb-title">房號</div>
-      <div class="lb-code" id="lobbyCode">------</div>
+      <div class="lb-code" id="lobbyCode">----</div>
       <p class="lb-how" id="lobbyHow">請朋友在自己的手機／電腦打開這個網站，選 <b>B 面線上模式</b>、填暱稱，輸入上面這組房號加入。所有人會同時聽到同一段音樂、一起搶答。</p>
       <div class="lobby-grid">
         <section class="lobby-card" aria-label="房間玩家">
@@ -758,6 +759,7 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
       <div class="grade" id="resultGrade">S</div>
       <div class="rscore"><span id="resultScore">0</span> <small>分</small></div>
       <div class="rtitle" id="resultNote"></div>
+      <div class="result-squares" id="resultSquares" aria-label="每題答對答錯"></div>
     </div>
     <div class="result-stats" id="resultStats"></div>
     <div class="song-list" id="resultSongs"></div>
@@ -1628,7 +1630,7 @@ startFromCode(code);
 $("#startBtn").onclick=()=>startGame(currentConfig());
 $("#joinBtn").onclick=()=>{
 const code=$("#joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
-if(code.length!==6){toast("房號是 6 碼，請確認朋友給你的房號");$("#joinCode").focus();return;}
+if(code.length!==4){toast("房號是 4 碼，請確認朋友給你的房號");$("#joinCode").focus();return;}
 joinRoom(code);
 };
 $("#joinCode").addEventListener("keydown",e=>{if(e.key==="Enter")$("#joinBtn").click();});
@@ -2817,7 +2819,7 @@ function renderStandingsInto(box,players,opts){
 }
 function renderHostBoard(){
   if(!NET)return;
-  $("#roomCode").textContent=NET.code||"------";
+  $("#roomCode").textContent=NET.code||"----";
   renderStandingsInto($("#hostPlayers"),NET.players,{
     showAnswered:NET.phase==="question",answeredIds:NET.answeredIds||[]});
 }
@@ -2960,6 +2962,7 @@ function finishGame(){
   $("#resultGrade").textContent=grade;
   $("#resultScore").textContent=score;
   $("#resultNote").textContent=note;
+  $("#resultSquares").innerHTML=G.history.map(h=>'<i class="'+(h.correct?"ok":"ng")+'"></i>').join("");
   $("#resultStats").innerHTML=stats.map(([k,v])=>
     '<div class="rstat"><div class="v">'+esc(v)+'</div><div class="k">'+esc(k)+"</div></div>").join("");
   const list=$("#resultSongs"); list.innerHTML="";
@@ -3102,7 +3105,7 @@ let NET=null;
 const ROOM_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function genRoomCode(){
   let s="";
-  for(let i=0;i<6;i++)s+=ROOM_ALPHABET[Math.floor(Math.random()*ROOM_ALPHABET.length)];
+  for(let i=0;i<4;i++)s+=ROOM_ALPHABET[Math.floor(Math.random()*ROOM_ALPHABET.length)];
   return s;
 }
 function peerIdFor(code){return "jpop-guess-king-"+code.toLowerCase();}
@@ -3616,7 +3619,7 @@ function handleGuestMsg(msg){
 function renderLobby(){
   if(!NET)return;
   $("#lobbyMode").textContent=(NET.mode?MODE_LABEL[NET.mode]:"線上對戰")+" ・ 房間";
-  $("#lobbyCode").textContent=NET.code||"------";
+  $("#lobbyCode").textContent=NET.code||"----";
   $("#lobbyHow").innerHTML=NET.mode==="host"
     ?(NET.role==="host"
       ?"把這台裝置投到電視放歌出題。請朋友掃 QR code（或打開這個網站選 <b>B 面線上模式</b>輸入房號）、填暱稱加入後<b>無聲作答</b>；計分與排行會即時同步到這個大螢幕。"
@@ -3837,7 +3840,7 @@ function updateOnlineScoreboard(){
   $("#gQuestionLabel").textContent=c&&NET.phase!=="lobby"
     ?"第 "+Math.min(NET.qi+1,c.count)+" / "+c.count+" 首":"";
   $("#pillLives").style.display="none";
-  $("#pillCombo").innerHTML="房號 <b>"+(NET.code||"------")+"</b>";
+  $("#pillCombo").innerHTML="房號 <b>"+(NET.code||"----")+"</b>";
   $("#pillCombo").classList.remove("combo-hot");
   const me=NET.players.find(p=>p.id===NET.myId);
   const leader=NET.players.filter(p=>p.player).slice()
@@ -3850,8 +3853,8 @@ function updateAnsweredBanner(){
   if(!NET)return;
   const total=NET.players.filter(p=>p.player&&p.online!==false).length;
   const tb=$("#turnBanner");
-  tb.innerHTML="房號 "+esc(NET.code||"")+" ・ 已作答 <span class=\"p1\">"+
-    (NET.answeredIds||[]).length+" / "+total+"</span> 人";
+  const done=(NET.answeredIds||[]).length;
+  tb.innerHTML="房號 "+esc(NET.code||"")+" ・ "+(done>=total?"全員作答完成，揭曉中…":"等其他人作答 <span class=\"p1\">"+done+" / "+total+"</span> 人");
   tb.classList.remove("hidden");
 }
 function renderOnlineQuestion(p){
@@ -4162,6 +4165,7 @@ function finishOnline(players){
   $("#resultGrade").textContent=grade;
   $("#resultScore").textContent=score;
   $("#resultNote").textContent=note;
+  $("#resultSquares").innerHTML=NET.history.map(h=>'<i class="'+(h.correct?"ok":"ng")+'"></i>').join("");
   $("#resultStats").innerHTML=stats.map(([k,v])=>
     '<div class="rstat"><div class="v">'+esc(v)+'</div><div class="k">'+esc(k)+"</div></div>").join("");
   const list=$("#resultSongs"); list.innerHTML="";
@@ -4359,7 +4363,7 @@ function init(){
     if(code){$("#importCode").value=code;toast("已載入挑戰碼，按「開始挑戰」或直接開始");}
     const room=(new URLSearchParams(location.search).get("room")||params.get("room")||"")
       .trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(room.length===6){
+    if(room.length===4){
       settings.mode="online"; refreshHome();
       $("#joinCode").value=room;
       toast("已帶入房號 "+room+"，填好暱稱後按「加入房間」",4500);
