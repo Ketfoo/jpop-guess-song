@@ -650,9 +650,9 @@ html[data-hatch-target="tv"] .qr-box img,html[data-hatch-target="tv"] .qr-box ca
           <h3>掃碼取得房號</h3>
           <div class="qr-box" id="lobbyQr"></div>
           <div style="margin-top:14px">
-            <button class="ghost-btn" id="copyRoomBtn">複製房號</button>
+            <button class="ghost-btn" id="copyRoomBtn">複製加入連結</button>
           </div>
-          <p class="lb-settings">把房號傳給朋友，或讓他掃碼後輸入。</p>
+          <p class="lb-settings">朋友掃 QR code 就會直接打開加入畫面，房號已自動帶入；也可以複製加入連結傳給他。</p>
         </section>
       </div>
       <p class="lb-status" id="lobbyStatus"></p>
@@ -3105,6 +3105,13 @@ function genRoomCode(){
   return s;
 }
 function peerIdFor(code){return "jpop-guess-king-"+code.toLowerCase();}
+function roomJoinLink(code){
+  /* 上架後 QR／複製連結直接帶朋友到加入畫面；本機檔案開啟時退回純房號 */
+  if(/^https?:$/.test(location.protocol)){
+    return location.origin+location.pathname+"?room="+encodeURIComponent(code);
+  }
+  return code;
+}
 function myNickname(){
   const name=($("#myName").value||"").trim().slice(0,10)||"玩家";
   store.data.myName=name; store.save();
@@ -3399,9 +3406,9 @@ function renderLobby(){
   $("#lobbyCode").textContent=NET.code||"------";
   $("#lobbyHow").innerHTML=NET.mode==="host"
     ?(NET.role==="host"
-      ?"把這台裝置投到電視放歌出題。請朋友在自己手機打開這個網站，選 <b>B 面線上模式</b>、填暱稱，輸入房號加入後<b>無聲作答</b>；計分與排行會即時同步到這個大螢幕。"
+      ?"把這台裝置投到電視放歌出題。請朋友掃 QR code（或打開這個網站選 <b>B 面線上模式</b>輸入房號）、填暱稱加入後<b>無聲作答</b>；計分與排行會即時同步到這個大螢幕。"
       :"你已加入主持模式：音樂由大螢幕播放，你的手機<b>無聲作答</b>。等房主開始後，聽電視的音樂在手機上選答案。")
-    :"請朋友在自己的手機／電腦打開這個網站，選 <b>B 面線上模式</b>、填暱稱，輸入上面這組房號加入。所有人會同時聽到同一段音樂、一起搶答。";
+    :"請朋友掃 QR code（或在自己的手機／電腦打開這個網站，選 <b>B 面線上模式</b>輸入上面這組房號）、填暱稱加入。所有人會同時聽到同一段音樂、一起搶答。";
   const guests=NET.players.filter(p=>!p.host&&p.online!==false).length;
   $("#lobbyCount").textContent=NET.players.length?"（"+NET.players.length+" 人）":"";
   renderStandingsInto($("#lobbyPlayers"),NET.players,{
@@ -3416,7 +3423,7 @@ function renderLobby(){
   const qr=$("#lobbyQr");
   if(NET.code&&qr.dataset.code!==NET.code){
     qr.dataset.code=NET.code;
-    renderQr(qr,NET.code);
+    renderQr(qr,roomJoinLink(NET.code));
   }
   const startBtn=$("#lobbyStartBtn");
   if(NET.role==="host"){
@@ -4041,7 +4048,7 @@ function bindGame(){
   });
   $("#lobbyLeaveBtn").onclick=()=>{toast("已離開房間");quitToHome();};
   $("#lobbyStartBtn").onclick=()=>hostStartOnlineGame();
-  $("#copyRoomBtn").onclick=()=>{if(NET&&NET.code)copyText(NET.code,"房號已複製，傳給朋友讓他輸入加入");};
+  $("#copyRoomBtn").onclick=()=>{if(NET&&NET.code)copyText(roomJoinLink(NET.code),"加入連結已複製，傳給朋友點開就能加入（房號 "+NET.code+"）");};
   $("#againBtn").onclick=()=>{
     if(NET){
       if(NET.role==="host")hostBackToLobby();
@@ -4137,6 +4144,17 @@ function init(){
     const params=new URLSearchParams(location.hash.slice(1));
     const code=params.get("challenge");
     if(code){$("#importCode").value=code;toast("已載入挑戰碼，按「開始挑戰」或直接開始");}
+    const room=(new URLSearchParams(location.search).get("room")||params.get("room")||"")
+      .trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(room.length===6){
+      settings.mode="online"; refreshHome();
+      $("#joinCode").value=room;
+      toast("已帶入房號 "+room+"，填好暱稱後按「加入房間」",4500);
+      setTimeout(()=>{
+        $("#partyPanel").scrollIntoView({behavior:"smooth",block:"center"});
+        ($("#myName").value.trim()?$("#joinBtn"):$("#myName")).focus({preventScroll:true});
+      },350);
+    }
   }catch(e){}
   if(document.documentElement.dataset.hatchTarget==="tv"){
     setTimeout(()=>$("#startBtn").focus({preventScroll:true}),300);
